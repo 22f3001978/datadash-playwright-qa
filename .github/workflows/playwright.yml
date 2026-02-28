@@ -1,0 +1,29 @@
+name: Playwright QA
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install Dependencies
+        run: |
+          npm install
+          npx playwright install --with-deps
+
+      - name: 22f3001978@ds.study.iitm.ac.in
+        run: echo "Running QA check"
+
+      - name: Run Playwright Script
+        run: node scrape.js
